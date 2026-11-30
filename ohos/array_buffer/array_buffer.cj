@@ -18,6 +18,7 @@
 package ohos.array_buffer
 
 import ohos.labels.APILevel
+import ohos.business_exception.BusinessException
 
 /**
  * Upper bound of a buffer byte length, aligned with the ArkTS runtime
@@ -30,6 +31,12 @@ internal const MAX_BYTE_LENGTH: Int64 = 2147483647
  * covers the remaining bytes of the buffer starting from byteOffset.
  */
 internal const VIEW_LENGTH_AUTO: Int64 = -1
+
+/**
+ * Universal parameter-check error code of the OHOS error model, the same
+ * 401 convention other ohos packages use for parameter errors.
+ */
+internal const ERR_PARAMETER_ERROR: Int32 = 401
 
 /**
  * Normalizes a slice-style index against the given total length: a negative
@@ -54,11 +61,11 @@ internal func normalizeIndex(value: Int64, total: Int64): Int64 {
  * Validates common arguments for `ArrayBuffer(byteLength)` and the element
  * count constructors of typed arrays.
  *
- * @throws IllegalArgumentException - if length is negative or exceeds the limit.
+ * @throws BusinessException - if length is negative or exceeds the limit.
  */
 internal func checkLengthParam(length: Int64, limit: Int64): Unit {
     if (length < 0 || length > limit) {
-        throw IllegalArgumentException(
+        throw BusinessException(ERR_PARAMETER_ERROR, 
             "Range Error: length ${length} is outside the bounds of the buffer")
     }
 }
@@ -71,37 +78,37 @@ internal func checkLengthParam(length: Int64, limit: Int64): Unit {
  * - the -1 sentinel expands to the remaining bytes and requires the remaining
  *   byte count to be exactly divisible by BYTES_PER_ELEMENT.
  *
- * @throws IllegalArgumentException - on any invalid combination.
+ * @throws BusinessException - on any invalid combination.
  */
 internal func validateView(buffer: ArrayBuffer, byteOffset: Int64, length: Int64,
     bytesPerElement: Int64, typeName: String): Unit {
     if (byteOffset < 0) {
-        throw IllegalArgumentException(
+        throw BusinessException(ERR_PARAMETER_ERROR, 
             "Range Error: byteOffset ${byteOffset} is outside the bounds of the buffer")
     }
     let bufferLength = buffer.byteLength
     let remainingBytes = bufferLength - byteOffset
     if (remainingBytes < 0) {
-        throw IllegalArgumentException(
+        throw BusinessException(ERR_PARAMETER_ERROR, 
             "Range Error: byteLength ${remainingBytes} is outside the bounds of the buffer with byteOffset ${byteOffset}")
     }
     if (byteOffset % bytesPerElement != 0) {
-        throw IllegalArgumentException(
+        throw BusinessException(ERR_PARAMETER_ERROR, 
             "Range Error: byteOffset ${byteOffset} should be a multiple of ${bytesPerElement} as ${typeName}.BYTES_PER_ELEMENT")
     }
     if (length == VIEW_LENGTH_AUTO) {
         if (remainingBytes % bytesPerElement != 0) {
-            throw IllegalArgumentException(
+            throw BusinessException(ERR_PARAMETER_ERROR, 
                 "ArrayBuffer byteLength minus byteOffset should be a multiple of ${bytesPerElement} as ${typeName}.BYTES_PER_ELEMENT")
         }
         return
     }
     if (length < 0) {
-        throw IllegalArgumentException(
+        throw BusinessException(ERR_PARAMETER_ERROR, 
             "Range Error: length ${length} is outside the bounds of the buffer")
     }
     if (length > remainingBytes / bytesPerElement) {
-        throw IllegalArgumentException(
+        throw BusinessException(ERR_PARAMETER_ERROR, 
             "Range Error: length ${length} is outside the bounds of the buffer with byteOffset ${byteOffset}")
     }
 }
@@ -109,11 +116,11 @@ internal func validateView(buffer: ArrayBuffer, byteOffset: Int64, length: Int64
 /**
  * Validates an element index against the view length.
  *
- * @throws IllegalArgumentException - if index is negative or >= length.
+ * @throws BusinessException - if index is negative or >= length.
  */
 internal func checkElementIndex(index: Int64, length: Int64): Unit {
     if (index < 0 || index >= length) {
-        throw IllegalArgumentException("Range Error: invalid index")
+        throw BusinessException(ERR_PARAMETER_ERROR, "Range Error: invalid index")
     }
 }
 
@@ -185,7 +192,6 @@ public class ArrayBuffer {
      * Creates an ArrayBuffer with the given byte length.
      *
      * @param { Int64 } byteLength - Indicates the buffer size in bytes.
-     * @throws { IllegalArgumentException } - if byteLength is negative or exceeds the limit.
      */
     @!APILevel[
         since: "26.1.0",

@@ -20,7 +20,10 @@ ohos_cangjie_shared_library("ohos.array_buffer") {
     "typed_arrays.cj",
   ]
 
-  cj_deps = [ "../labels:ohos.labels" ]
+  cj_deps = [
+    "../labels:ohos.labels",
+    "../business_exception:ohos.business_exception",
+  ]
 
   subsystem_name = "arkcompiler"
   part_name = "cangjie_ark_interop"

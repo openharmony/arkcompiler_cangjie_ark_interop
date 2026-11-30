@@ -75,7 +75,6 @@ public class Int8Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @returns { Int8 } Returns the element value.
-     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
         since: "26.1.0",
@@ -90,7 +89,6 @@ public class Int8Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @param { Int8 } value - Indicates the element value to write.
-     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
         since: "26.1.0",
@@ -104,7 +102,6 @@ public class Int8Array {
      * Creates an Int8Array with the given length.
      *
      * @param { Int64 } length - Indicates the number of elements.
-     * @throws { IllegalArgumentException } - if length is negative or exceeds the maximum number of elements allowed for this type.
      */
     @!APILevel[
         since: "26.1.0",
@@ -118,7 +115,6 @@ public class Int8Array {
      * Creates an Int8Array from the given element values.
      *
      * @param { Array<Int8> } values - Indicates the element values.
-     * @throws { IllegalArgumentException } - if the total bytes of the element values exceed 2147483647.
      */
     @!APILevel[
         since: "26.1.0",
@@ -135,7 +131,6 @@ public class Int8Array {
      * @param { Int64 } byteOffset - Byte offset of the buffer, beginning at 0. The default value is **0**.
      * @param { Int64 } length - Length of the Int8Array. The default value is **-1**,
      *      meaning the view covers the remaining bytes of the buffer starting from byteOffset.
-     * @throws { IllegalArgumentException } - if byteOffset or length is out of the buffer bounds, or misaligned with the bytes per element.
      */
     @!APILevel[
         since: "26.1.0",
@@ -202,7 +197,6 @@ public class UInt8Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @returns { UInt8 } Returns the element value.
-     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
         since: "26.1.0",
@@ -217,7 +211,6 @@ public class UInt8Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @param { UInt8 } value - Indicates the element value to write.
-     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
         since: "26.1.0",
@@ -231,7 +224,6 @@ public class UInt8Array {
      * Creates a UInt8Array with the given length.
      *
      * @param { Int64 } length - Indicates the number of elements.
-     * @throws { IllegalArgumentException } - if length is negative or exceeds the maximum number of elements allowed for this type.
      */
     @!APILevel[
         since: "26.1.0",
@@ -245,7 +237,6 @@ public class UInt8Array {
      * Creates a UInt8Array from the given element values.
      *
      * @param { Array<UInt8> } values - Indicates the element values.
-     * @throws { IllegalArgumentException } - if the total bytes of the element values exceed 2147483647.
      */
     @!APILevel[
         since: "26.1.0",
@@ -262,7 +253,6 @@ public class UInt8Array {
      * @param { Int64 } byteOffset -  Byte offset of the buffer, beginning at 0. The default value is **0**.
      * @param { Int64 } length - Length of the UInt8Array. The default value is **-1**,
      *      meaning the view covers the remaining bytes of the buffer starting from byteOffset.
-     * @throws { IllegalArgumentException } - if byteOffset or length is out of the buffer bounds, or misaligned with the bytes per element.
      */
     @!APILevel[
         since: "26.1.0",
@@ -329,7 +319,6 @@ public class Int16Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @returns { Int16} Returns the element value.
-     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
         since: "26.1.0",
@@ -344,7 +333,6 @@ public class Int16Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @param { Int16 } value - Indicates the element value to write.
-     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
         since: "26.1.0",
@@ -358,7 +346,6 @@ public class Int16Array {
      * Creates an Int16Array with the given length.
      *
      * @param { Int64 } length - Indicates the number of elements.
-     * @throws { IllegalArgumentException } - if length is negative or exceeds the maximum number of elements allowed for this type.
      */
     @!APILevel[
         since: "26.1.0",
@@ -372,7 +359,6 @@ public class Int16Array {
      * Creates an Int16Array from the given element values.
      *
      * @param { Array<Int16> } values - Indicates the element values.
-     * @throws { IllegalArgumentException } - if the total bytes of the element values exceed 2147483647.
      */
     @!APILevel[
         since: "26.1.0",
@@ -389,7 +375,6 @@ public class Int16Array {
      * @param { Int64 } byteOffset -  Byte offset of the buffer, beginning at 0. The default value is **0**.
      * @param { Int64 } length - Length of the Int16Array. The default value is **-1**,
      *      meaning the view covers the remaining bytes of the buffer starting from byteOffset.
-     * @throws { IllegalArgumentException } - if byteOffset or length is out of the buffer bounds, or misaligned with the bytes per element.
      */
     @!APILevel[
         since: "26.1.0",
@@ -456,7 +441,6 @@ public class UInt16Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @returns { UInt16 } Returns the element value.
-     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
         since: "26.1.0",
@@ -471,7 +455,6 @@ public class UInt16Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @param { UInt16 } value - Indicates the element value to write.
-     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
         since: "26.1.0",
@@ -485,7 +468,6 @@ public class UInt16Array {
      * Creates a UInt16Array with the given length.
      *
      * @param { Int64 } length - Indicates the number of elements.
-     * @throws { IllegalArgumentException } - if length is negative or exceeds the maximum number of elements allowed for this type.
      */
     @!APILevel[
         since: "26.1.0",
@@ -499,7 +481,6 @@ public class UInt16Array {
      * Creates a UInt16Array from the given element values.
      *
      * @param { Array<UInt16> } values - Indicates the element values.
-     * @throws { IllegalArgumentException } - if the total bytes of the element values exceed 2147483647.
      */
     @!APILevel[
         since: "26.1.0",
@@ -516,7 +497,6 @@ public class UInt16Array {
      * @param { Int64 } byteOffset -  Byte offset of the buffer, beginning at 0. The default value is **0**.
      * @param { Int64 } length - Length of the UInt16Array. The default value is **-1**,
      *      meaning the view covers the remaining bytes of the buffer starting from byteOffset.
-     * @throws { IllegalArgumentException } - if byteOffset or length is out of the buffer bounds, or misaligned with the bytes per element.
      */
     @!APILevel[
         since: "26.1.0",
@@ -583,7 +563,6 @@ public class Int32Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @returns { Int32 } Returns the element value.
-     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
         since: "26.1.0",
@@ -598,7 +577,6 @@ public class Int32Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @param { Int32 } value - Indicates the element value to write.
-     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
         since: "26.1.0",
@@ -612,7 +590,6 @@ public class Int32Array {
      * Creates an Int32Array with the given length.
      *
      * @param { Int64 } length - Indicates the number of elements.
-     * @throws { IllegalArgumentException } - if length is negative or exceeds the maximum number of elements allowed for this type.
      */
     @!APILevel[
         since: "26.1.0",
@@ -626,7 +603,6 @@ public class Int32Array {
      * Creates an Int32Array from the given element values.
      *
      * @param { Array<Int32> } values - Indicates the element values.
-     * @throws { IllegalArgumentException } - if the total bytes of the element values exceed 2147483647.
      */
     @!APILevel[
         since: "26.1.0",
@@ -643,7 +619,6 @@ public class Int32Array {
      * @param { Int64 } byteOffset -  Byte offset of the buffer, beginning at 0. The default value is **0**.
      * @param { Int64 } length - Length of the Int32Array. The default value is **-1**,
      *      meaning the view covers the remaining bytes of the buffer starting from byteOffset.
-     * @throws { IllegalArgumentException } - if byteOffset or length is out of the buffer bounds, or misaligned with the bytes per element.
      */
     @!APILevel[
         since: "26.1.0",
@@ -710,7 +685,6 @@ public class UInt32Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @returns { UInt32 } Returns the element value.
-     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
         since: "26.1.0",
@@ -725,7 +699,6 @@ public class UInt32Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @param { UInt32 } value - Indicates the element value to write.
-     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
         since: "26.1.0",
@@ -739,7 +712,6 @@ public class UInt32Array {
      * Creates a UInt32Array with the given length.
      *
      * @param { Int64 } length - Indicates the number of elements.
-     * @throws { IllegalArgumentException } - if length is negative or exceeds the maximum number of elements allowed for this type.
      */
     @!APILevel[
         since: "26.1.0",
@@ -753,7 +725,6 @@ public class UInt32Array {
      * Creates a UInt32Array from the given element values.
      *
      * @param { Array<UInt32> } values - Indicates the element values.
-     * @throws { IllegalArgumentException } - if the total bytes of the element values exceed 2147483647.
      */
     @!APILevel[
         since: "26.1.0",
@@ -770,7 +741,6 @@ public class UInt32Array {
      * @param { Int64 } byteOffset -  Byte offset of the buffer, beginning at 0. The default value is **0**.
      * @param { Int64 } length - Length of the UInt32Array. The default value is **-1**,
      *      meaning the view covers the remaining bytes of the buffer starting from byteOffset.
-     * @throws { IllegalArgumentException } - if byteOffset or length is out of the buffer bounds, or misaligned with the bytes per element.
      */
     @!APILevel[
         since: "26.1.0",
@@ -837,7 +807,6 @@ public class Float32Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @returns { Float32 } Returns the element value.
-     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
         since: "26.1.0",
@@ -852,7 +821,6 @@ public class Float32Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @param { Float32 } value - Indicates the element value to write.
-     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
         since: "26.1.0",
@@ -866,7 +834,6 @@ public class Float32Array {
      * Creates a Float32Array with the given length.
      *
      * @param { Int64 } length - Indicates the number of elements.
-     * @throws { IllegalArgumentException } - if length is negative or exceeds the maximum number of elements allowed for this type.
      */
     @!APILevel[
         since: "26.1.0",
@@ -880,7 +847,6 @@ public class Float32Array {
      * Creates a Float32Array from the given element values.
      *
      * @param { Array<Float32> } values - Indicates the element values.
-     * @throws { IllegalArgumentException } - if the total bytes of the element values exceed 2147483647.
      */
     @!APILevel[
         since: "26.1.0",
@@ -897,7 +863,6 @@ public class Float32Array {
      * @param { Int64 } byteOffset -  Byte offset of the buffer, beginning at 0. The default value is **0**.
      * @param { Int64 } length - Length of the Float32Array. The default value is **-1**,
      *      meaning the view covers the remaining bytes of the buffer starting from byteOffset.
-     * @throws { IllegalArgumentException } - if byteOffset or length is out of the buffer bounds, or misaligned with the bytes per element.
      */
     @!APILevel[
         since: "26.1.0",
