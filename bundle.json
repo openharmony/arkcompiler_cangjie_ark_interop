@@ -31,6 +31,7 @@
         "build": {
             "sub_component": [
                 "//arkcompiler/cangjie_ark_interop/ohos/ffi:ohos.ffi",
+                "//arkcompiler/cangjie_ark_interop/ohos/array_buffer:ohos.array_buffer",
                 "//arkcompiler/cangjie_ark_interop/ohos/encoding:ohos.encoding.json",
                 "//arkcompiler/cangjie_ark_interop/ohos/encoding:ohos.json.static",
                 "//arkcompiler/cangjie_ark_interop/ohos:ohos.ark_interop",
@@ -43,6 +44,9 @@
             "inner_kits": [
                 {
                     "name": "//arkcompiler/cangjie_ark_interop/ohos/labels:ohos.labels"
+                },
+                {
+                    "name": "//arkcompiler/cangjie_ark_interop/ohos/array_buffer:ohos.array_buffer"
                 },
                 {
                     "name": "//arkcompiler/cangjie_ark_interop/ohos/encoding:ohos.encoding.json"
