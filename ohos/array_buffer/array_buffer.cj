@@ -146,7 +146,8 @@ public class ArrayBuffer {
      * @throws { IllegalArgumentException } - if byteLength is negative or exceeds the limit.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(byteLength: Int64) {
         checkLengthParam(byteLength, MAX_BYTE_LENGTH)

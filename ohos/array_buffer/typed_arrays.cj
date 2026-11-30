@@ -75,9 +75,11 @@ public class Int8Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @returns { Int8 } Returns the element value.
+     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public operator func [](index: Int64): Int8 {
         impl.get(index)
@@ -88,9 +90,11 @@ public class Int8Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @param { Int8 } value - Indicates the element value to write.
+     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public operator func [](index: Int64, value!: Int8): Unit {
         impl.set(index, value)
@@ -100,9 +104,11 @@ public class Int8Array {
      * Creates an Int8Array with the given length.
      *
      * @param { Int64 } length - Indicates the number of elements.
+     * @throws { IllegalArgumentException } - if length is negative or exceeds the maximum number of elements allowed for this type.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(length: Int64) {
         this.impl = TypedArrayImpl<Int8>(length, Int8Array.codec)
@@ -112,9 +118,11 @@ public class Int8Array {
      * Creates an Int8Array from the given element values.
      *
      * @param { Array<Int8> } values - Indicates the element values.
+     * @throws { IllegalArgumentException } - if the total bytes of the element values exceed 2147483647.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(values: Array<Int8>) {
         this.impl = TypedArrayImpl<Int8>(values, Int8Array.codec)
@@ -127,9 +135,11 @@ public class Int8Array {
      * @param { Int64 } byteOffset - Byte offset of the buffer, beginning at 0. The default value is **0**.
      * @param { Int64 } length - Length of the Int8Array. The default value is **-1**,
      *      meaning the view covers the remaining bytes of the buffer starting from byteOffset.
+     * @throws { IllegalArgumentException } - if byteOffset or length is out of the buffer bounds, or misaligned with the bytes per element.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1) {
         this.impl = TypedArrayImpl<Int8>(buffer, byteOffset, length, Int8Array.codec, "Int8Array")
@@ -192,9 +202,11 @@ public class UInt8Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @returns { UInt8 } Returns the element value.
+     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public operator func [](index: Int64): UInt8 {
         impl.get(index)
@@ -205,9 +217,11 @@ public class UInt8Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @param { UInt8 } value - Indicates the element value to write.
+     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public operator func [](index: Int64, value!: UInt8): Unit {
         impl.set(index, value)
@@ -217,9 +231,11 @@ public class UInt8Array {
      * Creates a UInt8Array with the given length.
      *
      * @param { Int64 } length - Indicates the number of elements.
+     * @throws { IllegalArgumentException } - if length is negative or exceeds the maximum number of elements allowed for this type.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(length: Int64) {
         this.impl = TypedArrayImpl<UInt8>(length, UInt8Array.codec)
@@ -229,9 +245,11 @@ public class UInt8Array {
      * Creates a UInt8Array from the given element values.
      *
      * @param { Array<UInt8> } values - Indicates the element values.
+     * @throws { IllegalArgumentException } - if the total bytes of the element values exceed 2147483647.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(values: Array<UInt8>) {
         this.impl = TypedArrayImpl<UInt8>(values, UInt8Array.codec)
@@ -244,9 +262,11 @@ public class UInt8Array {
      * @param { Int64 } byteOffset -  Byte offset of the buffer, beginning at 0. The default value is **0**.
      * @param { Int64 } length - Length of the UInt8Array. The default value is **-1**,
      *      meaning the view covers the remaining bytes of the buffer starting from byteOffset.
+     * @throws { IllegalArgumentException } - if byteOffset or length is out of the buffer bounds, or misaligned with the bytes per element.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1) {
         this.impl = TypedArrayImpl<UInt8>(buffer, byteOffset, length, UInt8Array.codec, "UInt8Array")
@@ -309,9 +329,11 @@ public class Int16Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @returns { Int16} Returns the element value.
+     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public operator func [](index: Int64): Int16 {
         impl.get(index)
@@ -322,9 +344,11 @@ public class Int16Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @param { Int16 } value - Indicates the element value to write.
+     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public operator func [](index: Int64, value!: Int16): Unit {
         impl.set(index, value)
@@ -334,9 +358,11 @@ public class Int16Array {
      * Creates an Int16Array with the given length.
      *
      * @param { Int64 } length - Indicates the number of elements.
+     * @throws { IllegalArgumentException } - if length is negative or exceeds the maximum number of elements allowed for this type.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(length: Int64) {
         this.impl = TypedArrayImpl<Int16>(length, Int16Array.codec)
@@ -346,9 +372,11 @@ public class Int16Array {
      * Creates an Int16Array from the given element values.
      *
      * @param { Array<Int16> } values - Indicates the element values.
+     * @throws { IllegalArgumentException } - if the total bytes of the element values exceed 2147483647.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(values: Array<Int16>) {
         this.impl = TypedArrayImpl<Int16>(values, Int16Array.codec)
@@ -361,9 +389,11 @@ public class Int16Array {
      * @param { Int64 } byteOffset -  Byte offset of the buffer, beginning at 0. The default value is **0**.
      * @param { Int64 } length - Length of the Int16Array. The default value is **-1**,
      *      meaning the view covers the remaining bytes of the buffer starting from byteOffset.
+     * @throws { IllegalArgumentException } - if byteOffset or length is out of the buffer bounds, or misaligned with the bytes per element.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1) {
         this.impl = TypedArrayImpl<Int16>(buffer, byteOffset, length, Int16Array.codec, "Int16Array")
@@ -426,9 +456,11 @@ public class UInt16Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @returns { UInt16 } Returns the element value.
+     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public operator func [](index: Int64): UInt16 {
         impl.get(index)
@@ -439,9 +471,11 @@ public class UInt16Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @param { UInt16 } value - Indicates the element value to write.
+     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public operator func [](index: Int64, value!: UInt16): Unit {
         impl.set(index, value)
@@ -451,9 +485,11 @@ public class UInt16Array {
      * Creates a UInt16Array with the given length.
      *
      * @param { Int64 } length - Indicates the number of elements.
+     * @throws { IllegalArgumentException } - if length is negative or exceeds the maximum number of elements allowed for this type.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(length: Int64) {
         this.impl = TypedArrayImpl<UInt16>(length, UInt16Array.codec)
@@ -463,9 +499,11 @@ public class UInt16Array {
      * Creates a UInt16Array from the given element values.
      *
      * @param { Array<UInt16> } values - Indicates the element values.
+     * @throws { IllegalArgumentException } - if the total bytes of the element values exceed 2147483647.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(values: Array<UInt16>) {
         this.impl = TypedArrayImpl<UInt16>(values, UInt16Array.codec)
@@ -478,9 +516,11 @@ public class UInt16Array {
      * @param { Int64 } byteOffset -  Byte offset of the buffer, beginning at 0. The default value is **0**.
      * @param { Int64 } length - Length of the UInt16Array. The default value is **-1**,
      *      meaning the view covers the remaining bytes of the buffer starting from byteOffset.
+     * @throws { IllegalArgumentException } - if byteOffset or length is out of the buffer bounds, or misaligned with the bytes per element.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1) {
         this.impl = TypedArrayImpl<UInt16>(buffer, byteOffset, length, UInt16Array.codec, "UInt16Array")
@@ -543,9 +583,11 @@ public class Int32Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @returns { Int32 } Returns the element value.
+     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public operator func [](index: Int64): Int32 {
         impl.get(index)
@@ -556,9 +598,11 @@ public class Int32Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @param { Int32 } value - Indicates the element value to write.
+     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public operator func [](index: Int64, value!: Int32): Unit {
         impl.set(index, value)
@@ -568,9 +612,11 @@ public class Int32Array {
      * Creates an Int32Array with the given length.
      *
      * @param { Int64 } length - Indicates the number of elements.
+     * @throws { IllegalArgumentException } - if length is negative or exceeds the maximum number of elements allowed for this type.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(length: Int64) {
         this.impl = TypedArrayImpl<Int32>(length, Int32Array.codec)
@@ -580,9 +626,11 @@ public class Int32Array {
      * Creates an Int32Array from the given element values.
      *
      * @param { Array<Int32> } values - Indicates the element values.
+     * @throws { IllegalArgumentException } - if the total bytes of the element values exceed 2147483647.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(values: Array<Int32>) {
         this.impl = TypedArrayImpl<Int32>(values, Int32Array.codec)
@@ -595,9 +643,11 @@ public class Int32Array {
      * @param { Int64 } byteOffset -  Byte offset of the buffer, beginning at 0. The default value is **0**.
      * @param { Int64 } length - Length of the Int32Array. The default value is **-1**,
      *      meaning the view covers the remaining bytes of the buffer starting from byteOffset.
+     * @throws { IllegalArgumentException } - if byteOffset or length is out of the buffer bounds, or misaligned with the bytes per element.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1) {
         this.impl = TypedArrayImpl<Int32>(buffer, byteOffset, length, Int32Array.codec, "Int32Array")
@@ -660,9 +710,11 @@ public class UInt32Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @returns { UInt32 } Returns the element value.
+     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public operator func [](index: Int64): UInt32 {
         impl.get(index)
@@ -673,9 +725,11 @@ public class UInt32Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @param { UInt32 } value - Indicates the element value to write.
+     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public operator func [](index: Int64, value!: UInt32): Unit {
         impl.set(index, value)
@@ -685,9 +739,11 @@ public class UInt32Array {
      * Creates a UInt32Array with the given length.
      *
      * @param { Int64 } length - Indicates the number of elements.
+     * @throws { IllegalArgumentException } - if length is negative or exceeds the maximum number of elements allowed for this type.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(length: Int64) {
         this.impl = TypedArrayImpl<UInt32>(length, UInt32Array.codec)
@@ -697,9 +753,11 @@ public class UInt32Array {
      * Creates a UInt32Array from the given element values.
      *
      * @param { Array<UInt32> } values - Indicates the element values.
+     * @throws { IllegalArgumentException } - if the total bytes of the element values exceed 2147483647.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(values: Array<UInt32>) {
         this.impl = TypedArrayImpl<UInt32>(values, UInt32Array.codec)
@@ -712,9 +770,11 @@ public class UInt32Array {
      * @param { Int64 } byteOffset -  Byte offset of the buffer, beginning at 0. The default value is **0**.
      * @param { Int64 } length - Length of the UInt32Array. The default value is **-1**,
      *      meaning the view covers the remaining bytes of the buffer starting from byteOffset.
+     * @throws { IllegalArgumentException } - if byteOffset or length is out of the buffer bounds, or misaligned with the bytes per element.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1) {
         this.impl = TypedArrayImpl<UInt32>(buffer, byteOffset, length, UInt32Array.codec, "UInt32Array")
@@ -777,9 +837,11 @@ public class Float32Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @returns { Float32 } Returns the element value.
+     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public operator func [](index: Int64): Float32 {
         impl.get(index)
@@ -790,9 +852,11 @@ public class Float32Array {
      *
      * @param { Int64 } index - Indicates the element index.
      * @param { Float32 } value - Indicates the element value to write.
+     * @throws { IllegalArgumentException } - if index is negative or not less than the number of elements.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public operator func [](index: Int64, value!: Float32): Unit {
         impl.set(index, value)
@@ -802,9 +866,11 @@ public class Float32Array {
      * Creates a Float32Array with the given length.
      *
      * @param { Int64 } length - Indicates the number of elements.
+     * @throws { IllegalArgumentException } - if length is negative or exceeds the maximum number of elements allowed for this type.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(length: Int64) {
         this.impl = TypedArrayImpl<Float32>(length, Float32Array.codec)
@@ -814,9 +880,11 @@ public class Float32Array {
      * Creates a Float32Array from the given element values.
      *
      * @param { Array<Float32> } values - Indicates the element values.
+     * @throws { IllegalArgumentException } - if the total bytes of the element values exceed 2147483647.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(values: Array<Float32>) {
         this.impl = TypedArrayImpl<Float32>(values, Float32Array.codec)
@@ -829,9 +897,11 @@ public class Float32Array {
      * @param { Int64 } byteOffset -  Byte offset of the buffer, beginning at 0. The default value is **0**.
      * @param { Int64 } length - Length of the Float32Array. The default value is **-1**,
      *      meaning the view covers the remaining bytes of the buffer starting from byteOffset.
+     * @throws { IllegalArgumentException } - if byteOffset or length is out of the buffer bounds, or misaligned with the bytes per element.
      */
     @!APILevel[
-        since: "26.1.0"
+        since: "26.1.0",
+        throwexception: true
     ]
     public init(buffer: ArrayBuffer, byteOffset!: Int64 = 0, length!: Int64 = -1) {
         this.impl = TypedArrayImpl<Float32>(buffer, byteOffset, length, Float32Array.codec, "Float32Array")
