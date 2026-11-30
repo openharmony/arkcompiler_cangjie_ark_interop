@@ -118,6 +118,44 @@ internal func checkElementIndex(index: Int64, length: Int64): Unit {
 }
 
 /**
+ * Single implementation behind the `ArrayBuffer` shell, the same shell/impl
+ * split as the typed arrays. It holds the backing storage and the byte
+ * length, so a later storage swap (e.g. a native-backed store needed to
+ * support detach/transfer) changes this class only; the shell, the typed
+ * array views and the `ohos.*` consumers keep compiling unchanged.
+ */
+internal class ArrayBufferImpl {
+    /**
+     * Byte storage of the buffer. The array is zero-initialized on creation
+     * and fully owned by the GC, so no manual lifetime handling is needed.
+     * Typed array views alias this array directly (via the shell's `data`).
+     */
+    let data: Array<UInt8>
+
+    /**
+     * Cached byte length, always equal to `data.size`.
+     */
+    let byteLengthValue: Int64
+
+    /**
+     * Creates an impl with a zero-filled storage of the given byte length.
+     */
+    init(byteLength: Int64) {
+        checkLengthParam(byteLength, MAX_BYTE_LENGTH)
+        this.data = Array<UInt8>(byteLength, repeat: 0u8)
+        this.byteLengthValue = byteLength
+    }
+
+    /**
+     * Creates an impl backed by the given array (no copy).
+     */
+    init(data: Array<UInt8>) {
+        this.data = data
+        this.byteLengthValue = data.size
+    }
+}
+
+/**
  * Represents a raw buffer of binary data, which is used to store data for the
  * different typed arrays. ArrayBuffers cannot be read from or written to directly,
  * but can be passed to a typed array to interpret the raw buffer as needed.
@@ -128,16 +166,20 @@ internal func checkElementIndex(index: Int64, length: Int64): Unit {
 ]
 public class ArrayBuffer {
     /**
-     * Byte storage of the buffer. The array is zero-initialized on creation
-     * and fully owned by the GC, so no manual lifetime handling is needed.
-     * Internal (package-visible): typed array views alias this array directly.
+     * Backing implementation; the storage representation is encapsulated in
+     * `ArrayBufferImpl` so a later swap does not touch this class.
      */
-    internal let data: Array<UInt8>
+    private let impl: ArrayBufferImpl
 
     /**
-     * Cached byte length, always equal to `data.size`.
+     * Byte storage of the buffer. Internal (package-visible): typed array
+     * views alias the array directly.
      */
-    private let byteLengthValue: Int64
+    internal prop data: Array<UInt8> {
+        get() {
+            impl.data
+        }
+    }
 
     /**
      * Creates an ArrayBuffer with the given byte length.
@@ -150,9 +192,7 @@ public class ArrayBuffer {
         throwexception: true
     ]
     public init(byteLength: Int64) {
-        checkLengthParam(byteLength, MAX_BYTE_LENGTH)
-        this.data = Array<UInt8>(byteLength, repeat: 0u8)
-        this.byteLengthValue = byteLength
+        this.impl = ArrayBufferImpl(byteLength)
     }
 
     /**
@@ -165,8 +205,7 @@ public class ArrayBuffer {
      * the `napi_create_external_arraybuffer` analogue.
      */
     protected init(data: Array<UInt8>) {
-        this.data = data
-        this.byteLengthValue = data.size
+        this.impl = ArrayBufferImpl(data)
     }
 
     /**
@@ -177,7 +216,7 @@ public class ArrayBuffer {
     ]
     public prop byteLength: Int64 {
         get() {
-            byteLengthValue
+            impl.byteLengthValue
         }
     }
 
@@ -194,7 +233,7 @@ public class ArrayBuffer {
         since: "26.1.0"
     ]
     public func slice(begin: Int64, end!: Option<Int64> = None): ArrayBuffer {
-        let total = byteLengthValue
+        let total = impl.byteLengthValue
         let start = normalizeIndex(begin, total)
         let stop = match (end) {
             case Some(e) => normalizeIndex(e, total)
@@ -228,6 +267,6 @@ public class ArrayBuffer {
      * safe accessor to the GC-owned array.
      */
     protected func getRawData(): Array<UInt8> {
-        data
+        impl.data
     }
 }
