@@ -15,6 +15,7 @@ import("//build/templates/cangjie/cjc.gni")
 
 cangjie_ark_interop_sdk_modules = [
   "//arkcompiler/cangjie_ark_interop/ohos/ffi:ohos.ffi",
+  "//arkcompiler/cangjie_ark_interop/ohos/array_buffer:ohos.array_buffer",
   "//arkcompiler/cangjie_ark_interop/ohos/encoding:ohos.encoding.json",
   "//arkcompiler/cangjie_ark_interop/ohos:ohos.ark_interop",
   "//arkcompiler/cangjie_ark_interop/ohos:ohos.ark_interop_helper",
