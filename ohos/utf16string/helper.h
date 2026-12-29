@@ -152,7 +152,7 @@ struct Utf16 {
         // disable simd on 32bit platform due to pointer alignment is not 8,
         // pointer starting position may trigger SIGBUS.
         if constexpr (sizeof(void*) != 8) {
-            return Diff(a, b, length);
+            return Diff(a, b, length, a, a + length, b, b + length);
         }
         auto fullWords = length >> 2;
         auto restChars = length & 0x3;
@@ -161,13 +161,15 @@ struct Utf16 {
             auto bStart = reinterpret_cast<const uint64_t*>(b);
             for (uint32_t i = 0; i < fullWords; i++) {
                 if (aStart[i] != bStart[i]) {
-                    if (auto result = Diff(a + (i << 2), b + (i << 2), 4)) {
+                    if (auto result = Diff(a + (i << 2), b + (i << 2), 4,
+                        a, a + length, b, b + length)) {
                         return result;
                     }
                 }
             }
         }
-        return Diff(a + (fullWords << 2), b + (fullWords << SHIFT_BITS_2), restChars);
+        return Diff(a + (fullWords << SHIFT_BITS_2), b + (fullWords << SHIFT_BITS_2), restChars,
+            a, a + length, b, b + length);
     }
 
     struct Iter {
@@ -182,7 +184,10 @@ struct Utf16 {
         char32_t Next()
         {
             char32_t code;
-            if (const auto nextChar = *current++; nextChar < 0xD800 || nextChar >= 0xE000) {
+            const auto nextChar = *current++;
+            if (nextChar < 0xD800 || nextChar >= 0xE000) {
+                code = nextChar;
+            } else if (current >= end) {
                 code = nextChar;
             } else {
                 code = 0x10000 | (((nextChar & 0x3FF) << SHIFT_BITS_10) | (*current++ & 0x3FF));
@@ -193,7 +198,7 @@ struct Utf16 {
         void Skip()
         {
             const auto nextChar = *current++;
-            if (nextChar >= 0xD800 && nextChar < 0xE000) {
+            if (nextChar >= 0xD800 && nextChar < 0xE000 && current < end) {
                 ++current;
             }
         }
@@ -211,7 +216,10 @@ struct Utf16 {
         char32_t Next()
         {
             char32_t code;
-            if (const auto nextChar = *--current; nextChar < 0xD800 || nextChar >= 0xE000) {
+            const auto nextChar = *--current;
+            if (nextChar < 0xD800 || nextChar >= 0xE000) {
+                code = nextChar;
+            } else if (current <= rend) {
                 code = nextChar;
             } else {
                 code = 0x10000 | ((*--current & 0x3FF) << SHIFT_BITS_10) | (nextChar & 0x3FF);
@@ -222,19 +230,21 @@ struct Utf16 {
         void Skip()
         {
             const auto nextChar = *--current;
-            if (nextChar >= 0xD800 && nextChar < 0xE000) {
+            if (nextChar >= 0xD800 && nextChar < 0xE000 && current > rend) {
                 --current;
             }
         }
     };
 
 private:
-    static int32_t Diff(const char16_t* a, const char16_t* b, uint32_t length)
+    static int32_t Diff(const char16_t* a, const char16_t* b, uint32_t length,
+        const char16_t* aBegin, const char16_t* aEnd,
+        const char16_t* bBegin, const char16_t* bEnd)
     {
         for (uint32_t i = 0; i < length; i++) {
             if (a[i] != b[i]) {
-                auto aValue = CharAt(a + i);
-                auto bValue = CharAt(b + i);
+                auto aValue = CharAt(a + i, aBegin, aEnd);
+                auto bValue = CharAt(b + i, bBegin, bEnd);
                 if (aValue > bValue) {
                     return 1;
                 }
@@ -246,15 +256,21 @@ private:
         return 0;
     }
 
-    static char32_t CharAt(const char16_t* src)
+    static char32_t CharAt(const char16_t* src, const char16_t* begin, const char16_t* end)
     {
         char32_t code = *src;
         if (code < 0xD800 || code >= 0xE000) {
             return code;
         }
         if (code < 0xDC00) {
+            if (src + 1 >= end) {
+                return code;
+            }
             code = 0x10000 | (((code & 0x3FF) << SHIFT_BITS_10) | (src[1] & 0x3FF));
         } else {
+            if (src <= begin) {
+                return code;
+            }
             code = 0x10000 | (((src[-1] & 0x3FF) << SHIFT_BITS_10) | (code & 0x3FF));
         }
         return code;

@@ -17,7 +17,9 @@
 
 #include "helper.h"
 #include "utf16string_dfx.h"
-#include <securec.h>
+#include <algorithm>
+#include <cstring>
+#include <limits>
 
 #define SHIFT_BITS_3 3
 #define SHIFT_BITS_6 6
@@ -29,6 +31,12 @@
 #define RESIZE_FACTOR_2 2
 #define RESIZE_FACTOR_3 3
 #define RESIZE_FACTOR_4 4
+#define UTF8_EXTRA_BYTES_2 1
+#define UTF8_EXTRA_BYTES_3 2
+#define UTF8_EXTRA_BYTES_4 3
+#define UTF8_EXTRA_BYTES_5 4
+#define UTF8_EXTRA_BYTES_6 5
+#define ALIGN_PADDING_MAX (sizeof(uint64_t) - 1)
 
 static size_t AlignedSize(size_t src)
 {
@@ -50,7 +58,11 @@ Utf16StringHandle Utf16String::Create(const char *src, uint32_t length, bool isC
     if (isLatin1) {
         return CreateLatin1(src, length, isConst, isConstObJ);
     }
-    auto str = malloc(AlignedSize(sizeof(Utf16String) + (length * 2)));
+    uint64_t byteLength = static_cast<uint64_t>(length) * sizeof(char16_t);
+    if (byteLength > std::numeric_limits<size_t>::max() - sizeof(Utf16String) - ALIGN_PADDING_MAX) {
+        return nullptr;
+    }
+    auto str = malloc(AlignedSize(sizeof(Utf16String) + byteLength));
     if (!str) {
         return nullptr;
     }
@@ -62,7 +74,12 @@ Utf16StringHandle Utf16String::Create(const char *src, uint32_t length, bool isC
 
 Utf16StringHandle Utf16String::Create(bool isLatin1, uint32_t length)
 {
-    auto str = malloc(AlignedSize(sizeof(Utf16String) + (isLatin1 ? length : (length * 2))));
+    uint64_t byteLength = isLatin1 ? static_cast<uint64_t>(length)
+        : static_cast<uint64_t>(length) * sizeof(char16_t);
+    if (byteLength > std::numeric_limits<size_t>::max() - sizeof(Utf16String) - ALIGN_PADDING_MAX) {
+        return nullptr;
+    }
+    auto str = malloc(AlignedSize(sizeof(Utf16String) + byteLength));
     if (!str) {
         return nullptr;
     }
@@ -81,36 +98,34 @@ uint32_t Utf16String::Utf8ToUtf16(char16_t *dst, const char *src, uint32_t lengt
     const auto dstStart = dst;
     const auto srcEnding = src + length;
     while (src < srcEnding) {
-        const auto nextChar = *src++;
-        char32_t code;
+        const auto nextChar = static_cast<uint8_t>(*src++);
+        char32_t code = 0;
+        uint32_t continuationCount = 0;
         if ((nextChar & 0x80) == 0) {
             code = nextChar;
         } else if ((nextChar & 0xE0) == 0xC0) {
+            continuationCount = UTF8_EXTRA_BYTES_2;
             code = (nextChar & 0x1F) << SHIFT_BITS_6;
-            code |= *src++ & 0x3F;
         } else if ((nextChar & 0xF0) == 0xE0) {
+            continuationCount = UTF8_EXTRA_BYTES_3;
             code = (nextChar & 0x0F) << SHIFT_BITS_12;
-            code |= (*src++ & 0x3F) << SHIFT_BITS_6;
-            code |= *src++ & 0x3F;
         } else if ((nextChar & 0xF8) == 0xF0) {
+            continuationCount = UTF8_EXTRA_BYTES_4;
             code = (nextChar & 0x07) << SHIFT_BITS_18;
-            code |= (*src++ & 0x3F) << SHIFT_BITS_12;
-            code |= (*src++ & 0x3F) << SHIFT_BITS_6;
-            code |= *src++ & 0x3F;
         } else if ((nextChar & 0xFC) == 0xF8) {
+            continuationCount = UTF8_EXTRA_BYTES_5;
             code = (nextChar & 0x03) << SHIFT_BITS_24;
-            code |= (*src++ & 0x3F) << SHIFT_BITS_18;
-            code |= (*src++ & 0x3F) << SHIFT_BITS_12;
-            code |= (*src++ & 0x3F) << SHIFT_BITS_6;
-            code |= *src++ & 0x3F;
         } else { /*if ((nextChar & 0xFC) == 0xFC)*/
             // ignored one error 0x2
+            continuationCount = UTF8_EXTRA_BYTES_6;
             code = (nextChar & 0x01) << SHIFT_BITS_30;
-            code |= (*src++ & 0x3F) << SHIFT_BITS_24;
-            code |= (*src++ & 0x3F) << SHIFT_BITS_18;
-            code |= (*src++ & 0x3F) << SHIFT_BITS_12;
-            code |= (*src++ & 0x3F) << SHIFT_BITS_6;
-            code |= *src++ & 0x3F;
+        }
+        if (static_cast<uint64_t>(srcEnding - src) < continuationCount) {
+            break;
+        }
+        for (uint32_t i = 0; i < continuationCount; ++i) {
+            const auto shift = (continuationCount - 1 - i) * SHIFT_BITS_6;
+            code |= static_cast<char32_t>(static_cast<uint8_t>(*src++) & 0x3F) << shift;
         }
         if (code < 0x10000) {
             *dst++ = code;
@@ -281,14 +296,10 @@ Utf16StringHandle Utf16String::CreateLatin1(const char *src, uint32_t length, bo
         return nullptr;
     }
     auto data = static_cast<uint8_t*>(str) + sizeof(Utf16String);
-    auto result = new (str)Utf16String(true, false, length, data, isConstObJ);
-    auto status = memcpy_s(data, length, src, length);
-    if (status == 0) {
-        return result;
-    } else {
-        free(str);
-        return nullptr;
+    if (length != 0) {
+        std::copy_n(src, length, data);
     }
+    return new (str)Utf16String(true, false, length, data, isConstObJ);
 }
 
 Utf16StringHandle Utf16String::CreateUtf16(const char16_t *src, uint32_t length, bool isConst, bool isConstObJ)
@@ -314,15 +325,10 @@ Utf16StringHandle Utf16String::CreateUtf16(const char16_t *src, uint32_t length,
             return nullptr;
         }
         auto data = reinterpret_cast<char16_t*>(static_cast<char*>(str) + sizeof(Utf16String));
-        auto result = new (str)Utf16String(true, false, length, data, isConstObJ);
-
-        auto status = memcpy_s(data, copyLength, src, copyLength);
-        if (status == 0) {
-            return result;
-        } else {
-            free(str);
-            return nullptr;
+        if (length != 0) {
+            std::copy_n(src, length, data);
         }
+        return new (str)Utf16String(true, false, length, data, isConstObJ);
     }
 }
 
@@ -375,7 +381,7 @@ std::string Utf16String::ToString() const
     if (isLatin1_) {
         result.resize(length_);
     } else {
-        result.resize(length_ * RESIZE_FACTOR_4);
+        result.resize(static_cast<size_t>(length_) * RESIZE_FACTOR_4);
     }
     result.resize(WriteToUtf8(result.data()));
     return result;
@@ -384,12 +390,10 @@ std::string Utf16String::ToString() const
 uint32_t Utf16String::WriteToUtf8(char *dst) const
 {
     if (isLatin1_) {
-        auto status = memcpy_s(dst, length_, src_, length_);
-        if (status == 0) {
-            return length_;
-        } else {
-            return 0;
+        if (length_ != 0) {
+            std::copy_n(static_cast<const char*>(src_), length_, dst);
         }
+        return length_;
     }
     return Utf16ToUtf8(dst, Utf16Data(), length_);
 }
@@ -606,16 +610,16 @@ std::vector<Utf16StringHandle> Utf16String::Split(Utf16StringHandle separator, u
     int64_t start = 0;
     uint32_t count = 0;
     while (start < length_ && count < limit) {
-        const auto next = RawIndexOf(separator, start);
+        const auto next = RawIndexOf(separator, static_cast<uint32_t>(start));
         if (next < 0) {
             break;
         }
-        result.push_back(SubString(start, next));
+        result.push_back(RawSubstr(static_cast<uint32_t>(start), static_cast<uint32_t>(next)));
         start = next + separator->length_;
         ++count;
     }
     if (start < length_) {
-        result.push_back(SubString(start, length_));
+        result.push_back(RawSubstr(static_cast<uint32_t>(start), length_));
     } else {
         result.push_back(Empty);
     }
@@ -717,6 +721,9 @@ int64_t Utf16String::RawIndexOf(const CharCode code, uint32_t start) const
 
 int64_t Utf16String::RawLastIndexOf(const CharCode code, uint32_t start) const
 {
+    if (start > length_) {
+        start = length_;
+    }
     if (code.kind == CharCode::LATIN1) {
         if (isLatin1_) {
             if (auto location = RFindChar(Latin1Data() + start, start, code.value)) {
@@ -741,15 +748,15 @@ int64_t Utf16String::RawLastIndexOf(const CharCode code, uint32_t start) const
     const auto charCode = code.value - 0x10000;
     const char16_t higher = 0xD800 | ((charCode & 0xFFC00) >> 10);
     const char16_t lower = 0xDC00 | (charCode & 0x3FF);
-    while (start < length_) {
+    while (start > 0) {
         const auto location = RFindChar(Utf16Data() + start, start, lower);
-        if (!location || location == src_) {
+        if (!location || location == Utf16Data()) {
             return -1;
         }
         if (location[-1] == higher) {
             return location - Utf16Data();
         }
-        start = location - Utf16Data() - 1;
+        start = static_cast<uint32_t>(location - Utf16Data());
     }
     return -1;
 }
@@ -784,13 +791,19 @@ int64_t Utf16String::RawLastIndexOf(Utf16StringHandle separator, uint32_t ending
     if (separator->IsEmpty()) {
         return ending;
     }
+    if (separator->length_ > length_) {
+        return -1;
+    }
     auto lastCode = separator->CharCodeAt(separator->length_ - 1);
     while (ending > 0) {
         auto next = RawLastIndexOf(lastCode, ending);
         if (next < 0) {
             return -1;
         }
-        auto start = next - (separator->length_ - 1);
+        if (static_cast<uint64_t>(next) + 1 < separator->length_) {
+            return -1;
+        }
+        auto start = static_cast<uint32_t>(next) - (separator->length_ - 1);
         if (RawStartsWith(separator, start)) {
             return start;
         }
@@ -950,7 +963,7 @@ bool Utf16EqualsLatin1(const char16_t* src, const char* dst, uint32_t length)
 
 bool Utf16String::RawStartsWith(Utf16StringHandle subject, uint32_t start) const
 {
-    if (length_ < start + subject->length_) {
+    if (start > length_ || subject->length_ > length_ - start) {
         return false;
     }
     if (isLatin1_ == subject->isLatin1_) {
@@ -1056,21 +1069,36 @@ Utf16StringHandle Utf16String::Join(const Utf16StringHandle *src, uint32_t lengt
     if (length == 0) {
         return Empty;
     }
-    size_t size = separator->length_ * (length - 1);
-    bool isLatin1 = separator->isLatin1_;
-    for (uint32_t i = 0; i < length; i++) {
-        size += src[i]->length_;
-        isLatin1 = isLatin1 && src[i]->isLatin1_;
-    }
-    if (size >= UINT32_MAX) {
+    if (!src || !separator) {
         return nullptr;
     }
-    auto mem = malloc(AlignedSize(sizeof(Utf16String) + size * (isLatin1 ? 1 : 2)));
+    const uint64_t maxLength = std::numeric_limits<uint32_t>::max();
+    uint64_t size = static_cast<uint64_t>(separator->length_) * static_cast<uint64_t>(length - 1);
+    if (size > maxLength) {
+        return nullptr;
+    }
+    bool isLatin1 = separator->isLatin1_;
+    for (uint32_t i = 0; i < length; i++) {
+        const auto itemLength = static_cast<uint64_t>(src[i]->length_);
+        if (size > maxLength - itemLength) {
+            return nullptr;
+        }
+        size += itemLength;
+        isLatin1 = isLatin1 && src[i]->isLatin1_;
+    }
+    if (size >= maxLength) {
+        return nullptr;
+    }
+    const uint64_t byteSize = size * (isLatin1 ? 1 : sizeof(char16_t));
+    if (byteSize > std::numeric_limits<size_t>::max() - sizeof(Utf16String) - ALIGN_PADDING_MAX) {
+        return nullptr;
+    }
+    auto mem = malloc(AlignedSize(sizeof(Utf16String) + byteSize));
     if (!mem) {
         return nullptr;
     }
     auto data = static_cast<const char*>(mem) + sizeof(Utf16String);
-    auto result = new (mem)Utf16String(isLatin1, false, size, data);
+    auto result = new (mem)Utf16String(isLatin1, false, static_cast<uint32_t>(size), data);
     uint32_t offset = 0;
     for (uint32_t i = 0; i < length; i++) {
         offset = result->Write(*src++, offset);
