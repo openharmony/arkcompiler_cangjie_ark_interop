@@ -344,11 +344,11 @@ extend UInt8 <: JSInteropType<UInt8> {
     ]
     @OverflowWrapping
     public static func fromJSValue(_: JSContext, input: JSValue): UInt8 {
-        let value = Int64(input.toNumber())
-        if (value < 0 || value > Int64(UInt8.Max)) {
+        let value = input.toNumber()
+        if (value < 0.0 || value > Float64(UInt8.Max)) {
             throw integerOverflow()
         }
-        return UInt8(value)
+        return UInt8(Int64(value))
     }
 
     /**
